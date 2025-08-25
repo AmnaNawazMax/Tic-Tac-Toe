@@ -47,7 +47,8 @@ h1 {
 }
 
 .reset-btn,
-#new-btn {
+#new-btn,
+#draw-btn {
   font-size: 2rem;
   padding-inline: 2rem;
   padding-block: 1rem;

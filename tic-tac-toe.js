@@ -3,6 +3,8 @@ let resetBtn = document.querySelector(".reset-btn");
 let newBtn = document.querySelector("#new-btn");
 let msgContainer = document.querySelector(".msg-container");
 let gameContainer = document.querySelector(".container");
+let draw = document.querySelector(".draw");
+let drawBtn = document.querySelector("#draw-btn");
 
 let playerturnO = true;
 
@@ -64,6 +66,7 @@ const resetGame = () => {
     box.innerText = "";
   }
   enableBoxes();
+  draw.classList.add("hide");
 };
 
 const enableBoxes = () => {
@@ -101,6 +104,16 @@ const drawGame = () => {
   });
 
   if (!isWinner && isDraw) {
-    console.log("Game is a Draw!");
+    draw.classList.remove("hide");
+    console.log("Game Draw!");
+    msgContainer.classList.add("hide");
+    gameContainer.classList.add("hide");
+    resetBtn.classList.add("hide");
   }
 };
+
+drawBtn.addEventListener("click", () => {
+  newGame();
+  draw.classList.add("hide");
+  resetBtn.classList.remove("hide");
+});
